@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- frame-ancestors is left out: it only works as a real header, which GitHub Pages can't send. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Money">
+  <title>Money</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Lock screen -->
+  <main id="lock" class="lock" hidden>
+    <div class="lock-card">
+      <img src="icons/icon-192.png" alt="" class="lock-icon">
+      <h1>Money</h1>
+      <p class="muted">Paste your magic link (or passphrase) to unlock. Just once on this device.</p>
+      <form id="lock-form" autocomplete="off">
+        <input id="pass" type="password" autocomplete="current-password" placeholder="Magic link or passphrase" aria-label="Magic link or passphrase" required>
+        <button type="submit" id="unlock-btn">Unlock</button>
+      </form>
+      <p id="lock-msg" class="error" role="alert"></p>
+    </div>
+  </main>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <nav class="tabs" aria-label="Sections">
+      <div class="brand">Money</div>
+      <a href="?tab=budgets" data-tab="cut"><span class="ico" aria-hidden="true">◧</span><span>Budgets</span></a>
+      <a href="?tab=save" data-tab="save"><span class="ico" aria-hidden="true">＄</span><span>Save</span></a>
+      <a href="?tab=overview" data-tab="overview"><span class="ico" aria-hidden="true">◎</span><span>Overview</span></a>
+      <a href="?tab=investments" data-tab="investments"><span class="ico" aria-hidden="true">△</span><span class="full">Investments</span><span class="short">Invest</span></a>
+      <a href="?tab=alerts" data-tab="alerts"><span class="ico" aria-hidden="true">!</span><span>Alerts</span><b id="alert-count" class="badge" hidden></b></a>
+    </nav>
+    <div class="main">
+      <header class="top">
+        <h1 id="page-title" class="pt">Cut</h1>
+        <div class="tools">
+          <span id="updated" class="upd"></span>
+          <div class="dd" id="who-dd">
+            <button class="dd-btn" id="who-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Show money for">
+              <span id="who-avatar" class="avatar" aria-hidden="true">H</span>
+              <span id="who-name">Household</span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+            <ul class="dd-menu" id="who-menu" role="listbox" tabindex="-1" hidden>
+              <li role="option" data-view="Household"><span class="avatar" data-who="Household">H</span><span class="dd-txt"><b>Household</b><small>Both of you</small></span></li>
+              <li role="option" data-view="Arash"><span class="avatar" data-who="Arash">A</span><span class="dd-txt"><b>Arash</b><small>Your accounts</small></span></li>
+              <li role="option" data-view="Kelsey"><span class="avatar" data-who="Kelsey">K</span><span class="dd-txt"><b>Kelsey</b><small>Kelsey's accounts</small></span></li>
+            </ul>
+          </div>
+          <button id="logout" class="link">Log out</button>
+        </div>
+      </header>
+      <div id="banner" class="banner" hidden></div>
+      <section id="content" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
